@@ -1,0 +1,38 @@
+# Node dependencies and build artifacts
+hospitalrun-frontend/node_modules/
+hospitalrun-frontend/build/
+hospitalrun-frontend/bin/
+hospitalrun-frontend/coverage/
+hospitalrun-frontend/.nyc_output/
+hospitalrun-frontend/.eslintcache
+
+# Logs and crash dumps
+couchdb_app/erl_crash.dump
+couchdb_app/var/log/*.log
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+coverage/
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+.turbo/
+out/
+vendor/
+target/

@@ -1,0 +1,663 @@
+/* ==========================================================================
+   AETHERA GLOBAL HEALTH // CLINICAL DESIGN SYSTEM (ACDS)
+   UNESCO Digital Public Good - Offline-First Health Telemetry Core
+   ========================================================================== */
+
+:root {
+  /* Brand Surfaces & Abyss Depth */
+  --aethera-bg-abyss: #060b18;
+  --aethera-surface-primary: #0c1427;
+  --aethera-surface-elevated: #111c35;
+  --aethera-surface-overlay: rgba(12, 20, 39, 0.85);
+  --aethera-surface-glass: rgba(17, 28, 53, 0.65);
+  --aethera-border-subtle: rgba(79, 70, 229, 0.22);
+  --aethera-border-active: #00e5ff;
+  --aethera-border-highlight: rgba(0, 229, 255, 0.4);
+
+  /* Typography & Contrast */
+  --aethera-text-pure: #ffffff;
+  --aethera-text-primary: #f1f5f9;
+  --aethera-text-secondary: #94a3b8;
+  --aethera-text-muted: #64748b;
+  --aethera-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --aethera-font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Clinical Telemetry Semantics */
+  --aethera-heal-indigo: #4f46e5;
+  --aethera-heal-indigo-hover: #4338ca;
+  --aethera-bio-teal: #00e5ff;
+  --aethera-bio-teal-glow: rgba(0, 229, 255, 0.25);
+  --aethera-bio-green: #00e676;
+  --aethera-bio-green-glow: rgba(0, 230, 118, 0.25);
+  --aethera-warn-amber: #ffb300;
+  --aethera-alert-crimson: #ff1744;
+
+  /* Shadows & Glassmorphism */
+  --aethera-glass-blur: blur(16px);
+  --aethera-shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(79, 70, 229, 0.15);
+  --aethera-shadow-card-hover: 0 12px 40px 0 rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 229, 255, 0.35);
+  --aethera-shadow-glow: 0 0 25px rgba(0, 229, 255, 0.2);
+}
+
+/* Base Resets */
+html, body {
+  background-color: var(--aethera-bg-abyss) !important;
+  color: var(--aethera-text-primary) !important;
+  font-family: var(--aethera-font-sans);
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Telemetry Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--aethera-bg-abyss);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--aethera-surface-elevated);
+  border-radius: 3px;
+  border: 1px solid var(--aethera-border-subtle);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--aethera-heal-indigo);
+}
+
+/* ==========================================================================
+   AETHERA SHELL & VIEWPORT LAYOUT
+   ========================================================================== */
+
+.aethera-app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--aethera-bg-abyss);
+  background-image: 
+    radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(0, 229, 255, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+.aethera-body-container {
+  display: flex;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.aethera-viewport {
+  flex: 1;
+  padding: 1.75rem 2.25rem 3rem;
+  overflow-y: auto;
+  max-width: 100%;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   AETHERA HUD HEADER
+   ========================================================================== */
+
+.aethera-hud-header {
+  height: 64px;
+  background: var(--aethera-surface-overlay);
+  backdrop-filter: var(--aethera-glass-blur);
+  -webkit-backdrop-filter: var(--aethera-glass-blur);
+  border-bottom: 1px solid var(--aethera-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.aethera-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.aethera-brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--aethera-heal-indigo), var(--aethera-bio-teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--aethera-shadow-glow);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.aethera-brand-text {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--aethera-text-pure);
+  text-transform: uppercase;
+}
+
+.aethera-unesco-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  background: rgba(0, 229, 255, 0.1);
+  color: var(--aethera-bio-teal);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 9999px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aethera-dispatch-trigger::before {
+  content: "☰ Clinical Dispatch ▼";
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.aethera-telemetry-cluster {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.aethera-sync-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-family: var(--aethera-font-mono);
+  color: var(--aethera-text-secondary);
+  background: rgba(17, 28, 53, 0.8);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--aethera-border-subtle);
+}
+
+.aethera-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--aethera-bio-green);
+  box-shadow: 0 0 10px var(--aethera-bio-green);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.aethera-pulse-dot.offline {
+  background-color: var(--aethera-warn-amber);
+  box-shadow: 0 0 10px var(--aethera-warn-amber);
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.7; }
+}
+
+.aethera-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--aethera-surface-elevated);
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--aethera-border-subtle);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   AETHERA TACTILE NAV RAIL
+   ========================================================================== */
+
+.aethera-nav-rail {
+  width: 260px;
+  background: var(--aethera-surface-primary);
+  border-right: 1px solid var(--aethera-border-subtle);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1040;
+}
+
+.aethera-nav-rail.collapsed {
+  width: 72px;
+}
+
+.aethera-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.aethera-rail-category {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--aethera-text-muted);
+  font-weight: 700;
+  padding: 1.25rem 1.25rem 0.4rem;
+}
+
+.aethera-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1.25rem;
+  margin: 0.2rem 0.75rem;
+  border-radius: 8px;
+  color: var(--aethera-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.aethera-rail-item:hover {
+  background: rgba(79, 70, 229, 0.15);
+  color: var(--aethera-text-pure);
+  transform: translateX(2px);
+}
+
+.aethera-rail-item.active {
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.35), rgba(0, 229, 255, 0.1));
+  color: var(--aethera-bio-teal);
+  border-left: 3px solid var(--aethera-bio-teal);
+  font-weight: 600;
+  box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.08);
+}
+
+.aethera-rail-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   AETHERA CARD & TELEMETRY WIDGETS
+   ========================================================================== */
+
+.aethera-card {
+  background: var(--aethera-surface-primary);
+  border: 1px solid var(--aethera-border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--aethera-shadow-card);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.aethera-card:hover {
+  border-color: var(--aethera-border-highlight);
+  box-shadow: var(--aethera-shadow-card-hover);
+}
+
+.aethera-stat-metric {
+  font-family: var(--aethera-font-mono);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--aethera-text-pure);
+  line-height: 1.1;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.aethera-stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--aethera-text-secondary);
+  font-weight: 600;
+}
+
+/* Tactile Action Buttons */
+.aethera-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.aethera-btn-primary {
+  background: linear-gradient(135deg, var(--aethera-heal-indigo), #3730a3);
+  color: #ffffff;
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.aethera-btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca, #312e81);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6);
+  transform: translateY(-1px);
+}
+
+.aethera-btn-accent {
+  background: rgba(0, 229, 255, 0.15);
+  color: var(--aethera-bio-teal);
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+.aethera-btn-accent:hover {
+  background: rgba(0, 229, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+}
+
+/* ==========================================================================
+   LEGACY BOOTSTRAP OVERRIDES TO MATCH AETHERA
+   ========================================================================== */
+
+.card {
+  background-color: var(--aethera-surface-primary) !important;
+  border: 1px solid var(--aethera-border-subtle) !important;
+  color: var(--aethera-text-primary) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--aethera-shadow-card) !important;
+}
+
+.card-header {
+  background-color: var(--aethera-surface-elevated) !important;
+  border-bottom: 1px solid var(--aethera-border-subtle) !important;
+  color: var(--aethera-text-pure) !important;
+  font-weight: 600;
+}
+
+.card-body {
+  color: var(--aethera-text-primary) !important;
+}
+
+.table {
+  color: var(--aethera-text-primary) !important;
+  background-color: transparent !important;
+  border-collapse: separate;
+  border-spacing: 0 0.35rem;
+}
+
+.table thead th {
+  background-color: var(--aethera-surface-elevated) !important;
+  color: var(--aethera-text-secondary) !important;
+  border: none !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+  padding: 0.85rem 1rem !important;
+}
+
+.table tbody tr {
+  background-color: var(--aethera-surface-primary) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+  transition: all 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--aethera-surface-elevated) !important;
+  color: var(--aethera-text-pure) !important;
+}
+
+.table td {
+  border: none !important;
+  border-top: 1px solid var(--aethera-border-subtle) !important;
+  border-bottom: 1px solid var(--aethera-border-subtle) !important;
+  padding: 0.85rem 1rem !important;
+  vertical-align: middle !important;
+}
+
+.form-control, .form-select, select, input[type="text"], input[type="password"], input[type="search"] {
+  background-color: var(--aethera-surface-elevated) !important;
+  border: 1px solid var(--aethera-border-subtle) !important;
+  color: var(--aethera-text-pure) !important;
+  border-radius: 8px !important;
+  padding: 0.65rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.form-control:focus, select:focus, input:focus {
+  border-color: var(--aethera-border-active) !important;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2) !important;
+  background-color: var(--aethera-surface-elevated) !important;
+  color: var(--aethera-text-pure) !important;
+}
+
+.aethera-login-input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  background-color: #070d1c !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  font-size: 0.92rem !important;
+  border-radius: 8px !important;
+  padding: 0.75rem 1rem 0.75rem 2.6rem !important;
+  outline: none !important;
+  position: relative !important;
+  z-index: 1 !important;
+  caret-color: #00e5ff !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  font-family: inherit !important;
+}
+
+.aethera-login-input:focus {
+  border-color: #00e5ff !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35) !important;
+  background-color: #0a1329 !important;
+}
+
+.aethera-login-input-password {
+  padding-right: 2.8rem !important;
+}
+
+.breadcrumb {
+  background: transparent !important;
+  padding: 0.5rem 0 1rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.breadcrumb-item a {
+  color: var(--aethera-bio-teal) !important;
+  text-decoration: none !important;
+}
+
+.breadcrumb-item.active {
+  color: var(--aethera-text-secondary) !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--aethera-text-muted) !important;
+}
+
+/* Modals & Dialogs */
+.modal-content {
+  background-color: var(--aethera-surface-primary) !important;
+  border: 1px solid var(--aethera-border-subtle) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8) !important;
+  border-radius: 14px !important;
+  color: var(--aethera-text-primary) !important;
+}
+
+.modal-header, .modal-footer {
+  border-color: var(--aethera-border-subtle) !important;
+}
+
+.badge-success, .bg-success {
+  background-color: rgba(0, 230, 118, 0.2) !important;
+  color: var(--aethera-bio-green) !important;
+  border: 1px solid rgba(0, 230, 118, 0.4) !important;
+}
+
+.badge-warning, .bg-warning {
+  background-color: rgba(255, 179, 0, 0.2) !important;
+  color: var(--aethera-warn-amber) !important;
+  border: 1px solid rgba(255, 179, 0, 0.4) !important;
+}
+
+.badge-danger, .bg-danger {
+  background-color: rgba(255, 23, 68, 0.2) !important;
+  color: var(--aethera-alert-crimson) !important;
+  border: 1px solid rgba(255, 23, 68, 0.4) !important;
+}
+
+.badge-info, .bg-info, .badge-primary, .bg-primary {
+  background-color: rgba(0, 229, 255, 0.15) !important;
+  color: var(--aethera-bio-teal) !important;
+  border: 1px solid rgba(0, 229, 255, 0.35) !important;
+}
+
+/* React Big Calendar (Appointments) Dark Theme */
+.rbc-calendar {
+  background-color: var(--aethera-surface-primary) !important;
+  color: var(--aethera-text-primary) !important;
+  border: 1px solid var(--aethera-border-subtle) !important;
+  border-radius: 12px !important;
+  padding: 1rem !important;
+  box-shadow: var(--aethera-shadow-card) !important;
+  min-height: 650px !important;
+}
+
+.rbc-header {
+  background-color: var(--aethera-surface-elevated) !important;
+  color: var(--aethera-text-secondary) !important;
+  border-bottom: 1px solid var(--aethera-border-subtle) !important;
+  padding: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  font-size: 0.78rem !important;
+}
+
+.rbc-month-view, .rbc-time-view, .rbc-agenda-view {
+  border: 1px solid var(--aethera-border-subtle) !important;
+  border-radius: 8px !important;
+}
+
+.rbc-day-bg + .rbc-day-bg, .rbc-month-row + .rbc-month-row {
+  border-color: var(--aethera-border-subtle) !important;
+}
+
+.rbc-off-range-bg {
+  background-color: rgba(6, 11, 24, 0.6) !important;
+}
+
+.rbc-today {
+  background-color: rgba(0, 229, 255, 0.08) !important;
+}
+
+.rbc-event {
+  background: linear-gradient(135deg, var(--aethera-heal-indigo), #3730a3) !important;
+  border: 1px solid var(--aethera-bio-teal) !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important;
+  font-size: 0.8rem !important;
+  padding: 2px 6px !important;
+}
+
+.rbc-toolbar button {
+  background-color: var(--aethera-surface-elevated) !important;
+  border: 1px solid var(--aethera-border-subtle) !important;
+  color: var(--aethera-text-primary) !important;
+  border-radius: 6px !important;
+  padding: 0.4rem 0.85rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.rbc-toolbar button:hover, .rbc-toolbar button.rbc-active {
+  background-color: var(--aethera-heal-indigo) !important;
+  color: #ffffff !important;
+  border-color: var(--aethera-bio-teal) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3) !important;
+}
+
+/* React Bootstrap Typeahead Dropdowns */
+.rbt-menu, .dropdown-menu {
+  background-color: var(--aethera-surface-primary) !important;
+  border: 1px solid var(--aethera-border-highlight) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.8) !important;
+  padding: 0.5rem !important;
+}
+
+.dropdown-item {
+  color: var(--aethera-text-primary) !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.85rem !important;
+  transition: all 0.15s ease !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus, .dropdown-item.active {
+  background-color: rgba(79, 70, 229, 0.25) !important;
+  color: var(--aethera-bio-teal) !important;
+}
+
+/* Button Overrides */
+.btn-primary {
+  background: linear-gradient(135deg, var(--aethera-heal-indigo), #3730a3) !important;
+  border-color: rgba(99, 102, 241, 0.4) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3) !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca, #312e81) !important;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.5) !important;
+}
+
+.btn-success, .btn-outline-success {
+  background: rgba(0, 230, 118, 0.15) !important;
+  border-color: rgba(0, 230, 118, 0.5) !important;
+  color: var(--aethera-bio-green) !important;
+}
+
+.btn-success:hover, .btn-outline-success:hover {
+  background: rgba(0, 230, 118, 0.3) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(0, 230, 118, 0.4) !important;
+}
+
+.btn-danger, .btn-outline-danger {
+  background: rgba(255, 23, 68, 0.15) !important;
+  border-color: rgba(255, 23, 68, 0.5) !important;
+  color: var(--aethera-alert-crimson) !important;
+}
+
+.btn-danger:hover, .btn-outline-danger:hover {
+  background: rgba(255, 23, 68, 0.3) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(255, 23, 68, 0.4) !important;
+}
+
+label {
+  color: var(--aethera-text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  margin-bottom: 0.35rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
